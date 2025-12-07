@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Documentación de Código</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Preline UI -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.css">
+
+    <!-- Mermaid -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- DHTMLX Gantt Chart -->
+    <link rel="stylesheet" href="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.css">
+    <script src="https://cdn.dhtmlx.com/gantt/edge/dhtmlxgantt.js"></script>
+
+    <style>
+        /* ScrollSpy activo */
+        .scrollspy-active {
+            @apply text-blue-600 font-semibold border-l-2 border-blue-600;
+        }
+
+        /* Gantt container */
+        .gantt-container {
+            height: 500px;
+            width: 100%;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Sidebar fijo */
+        .scrollspy-menu {
+            position: sticky;
+            top: 5rem;
+            max-height: calc(100vh - 6rem);
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 w-full bg-white border-b border-gray-200">
+        <nav class="mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">📊 CodeDocs Dashboard</h1>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900">
+                        Sprint Actual: Sprint 5
+                    </button>
+                    <button class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700">
+                        Nueva Tarea
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="flex max-w-[1400px] mx-auto">
+
+        <!-- SIDEBAR IZQUIERDO - Navegación Principal -->
+        <aside class="w-64 bg-white border-r border-gray-200 min-h-screen p-4">
+            <nav class="space-y-2">
+                <a href="#dashboard-general" class="block px-4 py-2 text-sm font-medium text-gray-900 bg-gray-100 rounded-lg">
+                    📈 Dashboard General
+                </a>
+                <a href="#epicas" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                    🎯 Épicas
+                </a>
+                <a href="#historias" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                    📝 Historias de Usuario
+                </a>
+                <a href="#tareas" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                    ✅ Tareas
+                </a>
+                <a href="#documentacion" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                    📚 Documentación
+                </a>
+                <a href="#metricas" class="block px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                    📊 Métricas
+                </a>
+            </nav>
+
+            <!-- Filtros -->
+            <div class="mt-8">
+                <h3 class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Filtros</h3>
+                <div class="mt-3 space-y-2">
+                    <label class="flex items-center px-4 py-2">
+                        <input type="checkbox" class="rounded text-blue-600" checked>
+                        <span class="ml-2 text-sm text-gray-700">En Progreso</span>
+                    </label>
+                    <label class="flex items-center px-4 py-2">
+                        <input type="checkbox" class="rounded text-blue-600" checked>
+                        <span class="ml-2 text-sm text-gray-700">Completadas</span>
+                    </label>
+                    <label class="flex items-center px-4 py-2">
+                        <input type="checkbox" class="rounded text-blue-600">
+                        <span class="ml-2 text-sm text-gray-700">Bloqueadas</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="flex-1 p-6">
+
+            <!-- DASHBOARD GENERAL -->
+            <section id="dashboard-general" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Dashboard General</h2>
+
+                <!-- Cards de Resumen -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Épicas Totales</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2">8</p>
+                            </div>
+                            <div class="p-3 bg-blue-100 rounded-full">
+                                <span class="text-2xl">🎯</span>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-sm text-green-600">↑ 12% vs último sprint</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Historias</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2">24</p>
+                            </div>
+                            <div class="p-3 bg-green-100 rounded-full">
+                                <span class="text-2xl">📝</span>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-sm text-green-600">18/24 completadas</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Tareas</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2">156</p>
+                            </div>
+                            <div class="p-3 bg-purple-100 rounded-full">
+                                <span class="text-2xl">✅</span>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-sm text-green-600">142/156 completadas</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Documentación</p>
+                                <p class="text-3xl font-bold text-gray-900 mt-2">91%</p>
+                            </div>
+                            <div class="p-3 bg-yellow-100 rounded-full">
+                                <span class="text-2xl">📚</span>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-sm text-yellow-600">↑ 5% esta semana</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Tareas por Sprint</h3>
+                        <canvas id="chartSprints"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Progreso Semanal</h3>
+                        <canvas id="chartWeekly"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ÉPICAS -->
+            <section id="epicas" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Épicas</h2>
+
+                <!-- Tabs para Épicas -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="border-b border-gray-200">
+                        <nav class="-mb-px flex space-x-8 px-6" aria-label="Tabs">
+                            <button class="epic-tab border-b-2 border-blue-500 py-4 px-1 text-sm font-medium text-blue-600" data-tab="epic-dashboard">
+                                Dashboard
+                            </button>
+                            <button class="epic-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="epic-docs">
+                                Documentación
+                            </button>
+                            <button class="epic-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="epic-stories">
+                                Historias
+                            </button>
+                            <button class="epic-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="epic-gantt">
+                                Gantt
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Tab Content: Dashboard -->
+                    <div id="epic-dashboard" class="epic-content p-6">
+                        <div class="space-y-4">
+                            <!-- Epic Card 1 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <h3 class="text-lg font-semibold text-gray-900">Epic 1: Sistema de Autenticación</h3>
+                                        <p class="text-sm text-gray-600 mt-1">Implementar sistema completo de autenticación con OAuth2</p>
+                                        <div class="flex items-center gap-4 mt-3">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                En Progreso
+                                            </span>
+                                            <span class="text-sm text-gray-500">8/12 historias</span>
+                                            <span class="text-sm text-gray-500">45/60 tareas</span>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-gray-900">75%</div>
+                                            <div class="text-xs text-gray-500">Completado</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Epic Card 2 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <h3 class="text-lg font-semibold text-gray-900">Epic 2: Dashboard Administrativo</h3>
+                                        <p class="text-sm text-gray-600 mt-1">Crear panel de control para administradores</p>
+                                        <div class="flex items-center gap-4 mt-3">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                                Planificado
+                                            </span>
+                                            <span class="text-sm text-gray-500">0/8 historias</span>
+                                            <span class="text-sm text-gray-500">0/42 tareas</span>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-gray-900">0%</div>
+                                            <div class="text-xs text-gray-500">Completado</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Epic Card 3 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <h3 class="text-lg font-semibold text-gray-900">Epic 3: API REST v2</h3>
+                                        <p class="text-sm text-gray-600 mt-1">Desarrollar nueva versión de la API con GraphQL</p>
+                                        <div class="flex items-center gap-4 mt-3">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                                Completado
+                                            </span>
+                                            <span class="text-sm text-gray-500">10/10 historias</span>
+                                            <span class="text-sm text-gray-500">54/54 tareas</span>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-green-600">100%</div>
+                                            <div class="text-xs text-gray-500">Completado</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Documentación -->
+                    <div id="epic-docs" class="epic-content p-6 hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Documentación de Épica</h3>
+                        <div class="prose max-w-none">
+                            <h4 class="text-lg font-semibold mt-4">Objetivo</h4>
+                            <p class="text-gray-600">Descripción detallada del objetivo de la épica...</p>
+
+                            <h4 class="text-lg font-semibold mt-6">Criterios de Aceptación</h4>
+                            <ul class="list-disc pl-5 text-gray-600">
+                                <li>Criterio 1</li>
+                                <li>Criterio 2</li>
+                                <li>Criterio 3</li>
+                            </ul>
+
+                            <h4 class="text-lg font-semibold mt-6">Diagrama de Flujo</h4>
+                            <div class="mermaid bg-white p-4 rounded border">
+                                graph TD
+                                    A[Inicio] --> B{Condición}
+                                    B -->|Sí| C[Proceso 1]
+                                    B -->|No| D[Proceso 2]
+                                    C --> E[Fin]
+                                    D --> E
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Historias -->
+                    <div id="epic-stories" class="epic-content p-6 hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Historias de Usuario</h3>
+                        <div class="space-y-3">
+                            <div class="border-l-4 border-blue-500 bg-blue-50 p-4 rounded">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Historia #1: Login con Email</h4>
+                                        <p class="text-sm text-gray-600 mt-1">Como usuario, quiero iniciar sesión con email...</p>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Completada</span>
+                                </div>
+                            </div>
+                            <div class="border-l-4 border-yellow-500 bg-yellow-50 p-4 rounded">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Historia #2: OAuth Google</h4>
+                                        <p class="text-sm text-gray-600 mt-1">Como usuario, quiero autenticarme con Google...</p>
+                                    </div>
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">En Progreso</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Gantt -->
+                    <div id="epic-gantt" class="epic-content p-6 hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Diagrama de Gantt</h3>
+                        <div id="gantt-epic" class="gantt-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HISTORIAS DE USUARIO -->
+            <section id="historias" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Historias de Usuario</h2>
+
+                <!-- Tabs para Historias -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="border-b border-gray-200">
+                        <nav class="-mb-px flex space-x-8 px-6" aria-label="Tabs">
+                            <button class="story-tab border-b-2 border-blue-500 py-4 px-1 text-sm font-medium text-blue-600" data-tab="story-dashboard">
+                                Dashboard
+                            </button>
+                            <button class="story-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="story-docs">
+                                Documentación
+                            </button>
+                            <button class="story-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="story-tasks">
+                                Tareas
+                            </button>
+                            <button class="story-tab border-b-2 border-transparent py-4 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="story-gantt">
+                                Gantt
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Tab Content: Dashboard -->
+                    <div id="story-dashboard" class="story-content p-6">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Historia</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Épica</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Progreso</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">US-001</td>
+                                        <td class="px-6 py-4 text-sm text-gray-900">Login con Email y Password</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Autenticación</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                                Completada
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">US-002</td>
+                                        <td class="px-6 py-4 text-sm text-gray-900">Recuperación de Contraseña</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Autenticación</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                                En Progreso
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-blue-600 h-2 rounded-full" style="width: 60%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">US-003</td>
+                                        <td class="px-6 py-4 text-sm text-gray-900">OAuth Google Integration</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Autenticación</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                                Por Hacer
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Documentación -->
+                    <div id="story-docs" class="story-content p-6 hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Documentación de Historia</h3>
+                        <div class="prose max-w-none">
+                            <h4 class="text-lg font-semibold mt-4">Como Usuario</h4>
+                            <p class="text-gray-600">Como usuario del sistema, quiero poder...</p>
+
+                            <h4 class="text-lg font-semibold mt-6">Para que</h4>
+                            <p class="text-gray-600">Para poder gestionar mis actividades de forma eficiente...</p>
+
+                            <h4 class="text-lg font-semibold mt-6">Criterios de Aceptación</h4>
+                            <ul class="list-disc pl-5 text-gray-600 space-y-2">
+                                <li>Dado que estoy en la página de login</li>
+                                <li>Cuando ingreso mis credenciales correctas</li>
+                                <li>Entonces debería ver el dashboard principal</li>
+                            </ul>
+
+                            <h4 class="text-lg font-semibold mt-6">Diagrama de Secuencia</h4>
+                            <div class="mermaid bg-white p-4 rounded border">
+                                sequenceDiagram
+                                    participant U as Usuario
+                                    participant F as Frontend
+                                    participant B as Backend
+                                    participant D as Database
+                                    U->>F: Ingresa credenciales
+                                    F->>B: POST /api/login
+                                    B->>D: Verifica usuario
+                                    D-->>B: Usuario válido
+                                    B-->>F: Token JWT
+                                    F-->>U: Redirige a dashboard
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Tareas -->
+                    <div id="story-tasks" class="story-content p-6 hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Tareas de la Historia</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center p-3 bg-white border rounded-lg hover:bg-gray-50">
+                                <input type="checkbox" checked class="h-4 w-4 text-blue-600 rounded">
+                                <span class="ml-3 text-sm text-gray-700 line-through">Diseñar interfaz de login</span>
+                                <span class="ml-auto text-xs text-gray-500">2h</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-white border rounded-lg hover:bg-gray-50">
+                                <input type="checkbox" checked class="h-4 w-4 text-blue-600 rounded">
+                                <span class="ml-3 text-sm text-gray-700 line-through">Crear endpoint de autenticación</span>
+                                <span class="ml-auto text-xs text-gray-500">4h</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-white border rounded-lg hover:bg-gray-50">
+                                <input type="checkbox" class="h-4 w-4 text-blue-600 rounded">
+                                <span class="ml-3 text-sm text-gray-700">Implementar validaciones</span>
+                                <span class="ml-auto text-xs text-gray-500">3h</span>
+                            </div>
+                            <div class="flex items-center p-3 bg-white border rounded-lg hover:bg-gray-50">
+                                <input type="checkbox" class="h-4 w-4 text-blue-600 rounded">
+                                <span class="ml-3 text-sm text-gray-700">Escribir tests unitarios</span>
+                                <span class="ml-auto text-xs text-gray-500">5h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Gantt -->
+                    <div id="story-gantt" class="story-content p-6 hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Diagrama de Gantt</h3>
+                        <div id="gantt-story" class="gantt-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAREAS -->
+            <section id="tareas" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Tareas</h2>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <!-- Kanban Board -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- To Do -->
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center justify-between">
+                                <span>Por Hacer</span>
+                                <span class="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded-full">5</span>
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-blue-500">
+                                    <h4 class="text-sm font-medium text-gray-900">Configurar CI/CD</h4>
+                                    <p class="text-xs text-gray-500 mt-1">US-003</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-gray-500">8h</span>
+                                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Alta</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-blue-500">
+                                    <h4 class="text-sm font-medium text-gray-900">Documentar API</h4>
+                                    <p class="text-xs text-gray-500 mt-1">US-004</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-gray-500">4h</span>
+                                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Media</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- In Progress -->
+                        <div class="bg-yellow-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center justify-between">
+                                <span>En Progreso</span>
+                                <span class="bg-yellow-200 text-yellow-700 text-xs px-2 py-1 rounded-full">3</span>
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-yellow-500">
+                                    <h4 class="text-sm font-medium text-gray-900">Implementar OAuth</h4>
+                                    <p class="text-xs text-gray-500 mt-1">US-002</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-gray-500">6h</span>
+                                        <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Crítica</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-yellow-500">
+                                    <h4 class="text-sm font-medium text-gray-900">Tests E2E</h4>
+                                    <p class="text-xs text-gray-500 mt-1">US-002</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-gray-500">5h</span>
+                                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Alta</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Done -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center justify-between">
+                                <span>Completado</span>
+                                <span class="bg-green-200 text-green-700 text-xs px-2 py-1 rounded-full">12</span>
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-green-500 opacity-75">
+                                    <h4 class="text-sm font-medium text-gray-900 line-through">Diseño UI Login</h4>
+                                    <p class="text-xs text-gray-500 mt-1">US-001</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-gray-500">3h</span>
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">✓</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-3 rounded shadow-sm border-l-4 border-green-500 opacity-75">
+                                    <h4 class="text-sm font-medium text-gray-900 line-through">API Endpoint</h4>
+                                    <p class="text-xs text-gray-500 mt-1">US-001</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-gray-500">4h</span>
+                                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">✓</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Documentación Técnica</h2>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="prose max-w-none">
+                        <h3 id="doc-architecture" class="text-2xl font-bold text-gray-900 mb-4">Arquitectura del Sistema</h3>
+                        <p class="text-gray-600 mb-6">
+                            El sistema está construido siguiendo una arquitectura de microservicios con los siguientes componentes principales...
+                        </p>
+
+                        <div class="mermaid bg-gray-50 p-6 rounded-lg border mb-8">
+                            graph LR
+                                A[Cliente Web] --> B[API Gateway]
+                                B --> C[Auth Service]
+                                B --> D[User Service]
+                                B --> E[Data Service]
+                                C --> F[(Database)]
+                                D --> F
+                                E --> F
+                        </div>
+
+                        <h3 id="doc-api" class="text-2xl font-bold text-gray-900 mb-4 mt-8">API Reference</h3>
+                        <p class="text-gray-600 mb-4">Endpoints principales de la API:</p>
+
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <code class="text-sm">
+                                <span class="text-green-600 font-bold">POST</span> /api/v1/auth/login
+                            </code>
+                            <p class="text-sm text-gray-600 mt-2">Autenticación de usuario</p>
+                        </div>
+
+                        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+                            <code class="text-sm">
+                                <span class="text-blue-600 font-bold">GET</span> /api/v1/users/:id
+                            </code>
+                            <p class="text-sm text-gray-600 mt-2">Obtener información de usuario</p>
+                        </div>
+
+                        <h3 id="doc-database" class="text-2xl font-bold text-gray-900 mb-4 mt-8">Modelo de Base de Datos</h3>
+                        <div class="mermaid bg-gray-50 p-6 rounded-lg border mb-8">
+                            erDiagram
+                                USER ||--o{ TASK : creates
+                                USER {
+                                    int id PK
+                                    string email
+                                    string name
+                                    datetime created_at
+                                }
+                                TASK {
+                                    int id PK
+                                    int user_id FK
+                                    string title
+                                    string status
+                                    datetime due_date
+                                }
+                                EPIC ||--o{ USER_STORY : contains
+                                EPIC {
+                                    int id PK
+                                    string name
+                                    string description
+                                }
+                                USER_STORY {
+                                    int id PK
+                                    int epic_id FK
+                                    string title
+                                }
+                        </div>
+
+                        <h3 id="doc-deployment" class="text-2xl font-bold text-gray-900 mb-4 mt-8">Deployment</h3>
+                        <p class="text-gray-600 mb-4">
+                            El sistema se despliega utilizando contenedores Docker en un cluster de Kubernetes...
+                        </p>
+
+                        <div class="bg-gray-900 text-white p-4 rounded-lg mb-4">
+                            <pre class="text-sm overflow-x-auto">
+<code>docker build -t myapp:latest .
+docker push registry.example.com/myapp:latest
+kubectl apply -f k8s/deployment.yaml</code>
+                            </pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÉTRICAS -->
+            <section id="metricas" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">Métricas y Analíticas</h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Velocity por Sprint</h3>
+                        <canvas id="chartVelocity"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Burndown Chart</h3>
+                        <canvas id="chartBurndown"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Cobertura de Documentación</h3>
+                        <canvas id="chartDocCoverage"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Estado de Tareas</h3>
+                        <canvas id="chartTaskStatus"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- SIDEBAR DERECHO - ScrollSpy -->
+        <aside class="w-64 bg-white border-l border-gray-200 p-4">
+            <div class="scrollspy-menu">
+                <h3 class="text-sm font-semibold text-gray-900 mb-3">En esta página</h3>
+                <nav class="space-y-1">
+                    <a href="#dashboard-general" class="scrollspy-link block py-2 px-3 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                        Dashboard General
+                    </a>
+                    <a href="#epicas" class="scrollspy-link block py-2 px-3 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                        Épicas
+                    </a>
+                    <a href="#historias" class="scrollspy-link block py-2 px-3 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                        Historias de Usuario
+                    </a>
+                    <a href="#tareas" class="scrollspy-link block py-2 px-3 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                        Tareas
+                    </a>
+                    <a href="#documentacion" class="scrollspy-link block py-2 px-3 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                        Documentación
+                    </a>
+                    <div class="pl-4 space-y-1 mt-1">
+                        <a href="#doc-architecture" class="scrollspy-link block py-1 px-3 text-xs text-gray-500 hover:text-gray-700 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                            Arquitectura
+                        </a>
+                        <a href="#doc-api" class="scrollspy-link block py-1 px-3 text-xs text-gray-500 hover:text-gray-700 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                            API Reference
+                        </a>
+                        <a href="#doc-database" class="scrollspy-link block py-1 px-3 text-xs text-gray-500 hover:text-gray-700 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                            Base de Datos
+                        </a>
+                        <a href="#doc-deployment" class="scrollspy-link block py-1 px-3 text-xs text-gray-500 hover:text-gray-700 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                            Deployment
+                        </a>
+                    </div>
+                    <a href="#metricas" class="scrollspy-link block py-2 px-3 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">
+                        Métricas
+                    </a>
+                </nav>
+            </div>
+        </aside>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.js"></script>
+
+    <script>
+        // Inicializar Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+
+        // Tabs para Épicas
+        document.querySelectorAll('.epic-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetTab = this.dataset.tab;
+
+                // Actualizar tabs activos
+                document.querySelectorAll('.epic-tab').forEach(t => {
+                    t.classList.remove('border-blue-500', 'text-blue-600');
+                    t.classList.add('border-transparent', 'text-gray-500');
+                });
+                this.classList.remove('border-transparent', 'text-gray-500');
+                this.classList.add('border-blue-500', 'text-blue-600');
+
+                // Mostrar contenido
+                document.querySelectorAll('.epic-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(targetTab).classList.remove('hidden');
+            });
+        });
+
+        // Tabs para Historias
+        document.querySelectorAll('.story-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetTab = this.dataset.tab;
+
+                // Actualizar tabs activos
+                document.querySelectorAll('.story-tab').forEach(t => {
+                    t.classList.remove('border-blue-500', 'text-blue-600');
+                    t.classList.add('border-transparent', 'text-gray-500');
+                });
+                this.classList.remove('border-transparent', 'text-gray-500');
+                this.classList.add('border-blue-500', 'text-blue-600');
+
+                // Mostrar contenido
+                document.querySelectorAll('.story-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(targetTab).classList.remove('hidden');
+            });
+        });
+
+        // ScrollSpy
+        const sections = document.querySelectorAll('section[id], h3[id]');
+        const scrollSpyLinks = document.querySelectorAll('.scrollspy-link');
+
+        function activateScrollSpy() {
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            scrollSpyLinks.forEach(link => {
+                link.classList.remove('scrollspy-active', 'text-blue-600', 'font-semibold', 'border-blue-600');
+                link.classList.add('text-gray-600', 'border-transparent');
+
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('scrollspy-active', 'text-blue-600', 'font-semibold', 'border-blue-600');
+                    link.classList.remove('text-gray-600', 'border-transparent');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', activateScrollSpy);
+
+        // Chart.js - Tareas por Sprint
+        const ctxSprints = document.getElementById('chartSprints').getContext('2d');
+        new Chart(ctxSprints, {
+            type: 'bar',
+            data: {
+                labels: ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4', 'Sprint 5'],
+                datasets: [{
+                    label: 'Tareas Completadas',
+                    data: [24, 32, 28, 35, 30],
+                    backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                    borderColor: 'rgb(59, 130, 246)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Chart.js - Progreso Semanal
+        const ctxWeekly = document.getElementById('chartWeekly').getContext('2d');
+        new Chart(ctxWeekly, {
+            type: 'line',
+            data: {
+                labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+                datasets: [{
+                    label: 'Tareas Completadas',
+                    data: [12, 19, 15, 22],
+                    borderColor: 'rgb(34, 197, 94)',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Chart.js - Velocity
+        const ctxVelocity = document.getElementById('chartVelocity').getContext('2d');
+        new Chart(ctxVelocity, {
+            type: 'line',
+            data: {
+                labels: ['Sprint 1', 'Sprint 2', 'Sprint 3', 'Sprint 4', 'Sprint 5'],
+                datasets: [{
+                    label: 'Story Points',
+                    data: [45, 52, 48, 58, 55],
+                    borderColor: 'rgb(168, 85, 247)',
+                    backgroundColor: 'rgba(168, 85, 247, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Chart.js - Burndown
+        const ctxBurndown = document.getElementById('chartBurndown').getContext('2d');
+        new Chart(ctxBurndown, {
+            type: 'line',
+            data: {
+                labels: ['Día 1', 'Día 2', 'Día 3', 'Día 4', 'Día 5', 'Día 6', 'Día 7'],
+                datasets: [{
+                    label: 'Ideal',
+                    data: [60, 50, 40, 30, 20, 10, 0],
+                    borderColor: 'rgb(156, 163, 175)',
+                    borderDash: [5, 5],
+                    fill: false
+                }, {
+                    label: 'Real',
+                    data: [60, 52, 45, 38, 28, 15, 5],
+                    borderColor: 'rgb(239, 68, 68)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Chart.js - Documentación
+        const ctxDocCoverage = document.getElementById('chartDocCoverage').getContext('2d');
+        new Chart(ctxDocCoverage, {
+            type: 'doughnut',
+            data: {
+                labels: ['Documentado', 'Sin Documentar'],
+                datasets: [{
+                    data: [91, 9],
+                    backgroundColor: [
+                        'rgb(34, 197, 94)',
+                        'rgb(229, 231, 235)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Chart.js - Estado de Tareas
+        const ctxTaskStatus = document.getElementById('chartTaskStatus').getContext('2d');
+        new Chart(ctxTaskStatus, {
+            type: 'pie',
+            data: {
+                labels: ['Completadas', 'En Progreso', 'Por Hacer', 'Bloqueadas'],
+                datasets: [{
+                    data: [142, 8, 5, 1],
+                    backgroundColor: [
+                        'rgb(34, 197, 94)',
+                        'rgb(234, 179, 8)',
+                        'rgb(59, 130, 246)',
+                        'rgb(239, 68, 68)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+        // Gantt Chart para Épicas
+        gantt.config.date_format = "%Y-%m-%d";
+        gantt.init("gantt-epic");
+        gantt.parse({
+            data: [
+                {id: 1, text: "Epic 1: Autenticación", start_date: "2025-01-01", duration: 30, progress: 0.75},
+                {id: 2, text: "Epic 2: Dashboard Admin", start_date: "2025-02-01", duration: 25, progress: 0},
+                {id: 3, text: "Epic 3: API v2", start_date: "2024-12-01", duration: 45, progress: 1}
+            ],
+            links: []
+        });
+
+        // Gantt Chart para Historias
+        const ganttStory = gantt.createDataProcessor({
+            task: {
+                update: function(data) {},
+                create: function(data) {},
+                delete: function(data) {}
+            }
+        });
+
+        const ganttElem = document.getElementById("gantt-story");
+        if (ganttElem) {
+            gantt.init(ganttElem);
+            gantt.parse({
+                data: [
+                    {id: 1, text: "US-001: Login Email", start_date: "2025-01-01", duration: 10, progress: 1},
+                    {id: 2, text: "US-002: Recuperación Password", start_date: "2025-01-08", duration: 8, progress: 0.6},
+                    {id: 3, text: "US-003: OAuth Google", start_date: "2025-01-15", duration: 12, progress: 0}
+                ],
+                links: []
+            });
+        }
+    </script>
+</body>
+</html>
